@@ -1,0 +1,71 @@
+/* Reset de margens, preenchimento e fonte padrão */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Centraliza o conteúdo na tela e define fundo escuro */
+body {
+  height: 100vh;
+  background-color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Estilo base do botão */
+.button {
+  padding: 60px 100px; /* Espaçamento interno */
+  background-color: rgb(129, 65, 65); /* Cor de fundo */
+  color: aliceblue; /* Cor do texto */
+  border-radius: 120px; /* Borda arredondada */
+  text-decoration: none; /* Remove sublinhado */
+  position: relative; /* Necessário para posicionar o ::before */
+  overflow: hidden; /* Esconde o efeito que ultrapassa o botão */
+  transition: transform 0.3s ease; /* Suaviza transformações */
+}
+
+/* Estilo do texto dentro do botão */
+.button span {
+  font-size: 30px;
+  position: relative; /* Para manter sobre o ::before */
+  z-index: 2; /* Garante que o texto fique visível acima da animação */
+}
+
+/* Elemento pseudo ::before que será animado no hover */
+.button::before {
+  content: ''; /* Elemento visual vazio */
+  background-color: rgb(240, 68, 68); /* Cor do efeito */
+  width: 0;
+  height: 0;
+  position: absolute;
+  top: var(--eixoY, 50%); /* Posição vertical com fallback */
+  left: var(--eixoX, 50%); /* Posição horizontal com fallback */
+  border-radius: 50%; /* Forma circular */
+  transform: translate(-50%, -50%); /* Centraliza o círculo no ponto do mouse */
+  transition: width 0.5s, height 0.5s; /* Animação suave */
+  z-index: 1; /* Atrás do texto */
+}
+
+/* Quando o mouse passa por cima, expande o efeito */
+.button:hover::before {
+  width: 1000px;
+  height: 1000px;
+}
+
+/* Animação de leve crescimento */
+@keyframes anima {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* Ativa a animação quando o mouse está sobre o botão */
+.button:hover {
+  animation: anima 0.5s ease-in-out infinite alternate;
+}
